@@ -1,0 +1,17 @@
+\begin{table}[H]\small\centering
+\caption{Requisitos funcionales y verificación propuesta}\label{func}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}\toprule
+ID & Requisito & Verificación\\\midrule
+RF01 & Cuando un socio identificado inicie una solicitud en ventanilla, el sistema deberá crear un expediente en borrador con folio único, código de socio, actividad productiva, monto solicitado y fecha de apertura. & Crear dos borradores con datos iguales y comprobar folios distintos y campos persistidos.\\\addlinespace[2pt]
+RF02 & Al abrir un expediente, el sistema deberá mostrar la lista de documentos aplicable a la actividad productiva elegida, identificada por su versión. & Abrir expedientes para comercio y producción y cotejar cada lista con la configuración.\\\addlinespace[2pt]
+RF03 & En borrador o en subsanación, el sistema deberá asociar cada PDF cargado por ventanilla al folio y al tipo documental seleccionado, conservando las versiones anteriores. & Cargar dos versiones de un respaldo y recuperar ambas desde el mismo folio.\\\addlinespace[2pt]
+RF04 & Al solicitar el envío a revisión, el sistema deberá mantener el expediente en su estado anterior si algún documento obligatorio carece de archivo vigente y deberá indicar los faltantes. & Omitir un obligatorio y verificar el bloqueo, la lista de faltantes y el estado.\\\addlinespace[2pt]
+RF05 & Al entrar a su bandeja, el revisor deberá poder consultar los expedientes enviados a revisión, ordenados por la fecha y hora de envío más antigua. & Enviar tres expedientes en distinto horario y comprobar que la bandeja respeta el orden.\\\addlinespace[2pt]
+RF06 & En revisión documental, el sistema deberá permitir al revisor devolver el expediente a subsanación indicando el documento observado y el motivo. & Devolver un respaldo ilegible y comprobar el nuevo estado y el motivo persistido.\\\addlinespace[2pt]
+RF07 & Después de la revisión documental satisfactoria, el sistema deberá registrar la entrega del expediente al rol evaluador y marcar el folio como derivado, con fecha y hora. & Derivar un expediente validado y verificar que el rol evaluador recibe el folio.\\\addlinespace[2pt]
+RF08 & Tras el primer envío a revisión, el sistema deberá generar un comprobante descargable con folio, fecha y estado de recepción. & Descargar el comprobante y cotejar sus tres campos con el expediente.\\\addlinespace[2pt]
+RF09 & Al consultar un folio, ventanilla deberá ver el estado vigente y la última observación documental del expediente, si la hay. & Consultar un folio devuelto y contrastar estado y observación con la devolución.\\\addlinespace[2pt]
+RF10 & Cuando se registre una devolución, el sistema deberá generar una alerta interna al rol ventanilla asociada al folio. & Devolver un expediente y verificar que aparece la alerta en ventanilla.\\\addlinespace[2pt]
+RF11 & El sistema deberá permitir a revisión filtrar los expedientes pendientes de revisión por intervalo de fechas de envío. & Filtrar por un intervalo con casos dentro y fuera y verificar los folios mostrados.\\\addlinespace[2pt]
+RF12 & El sistema deberá permitir a supervisión exportar un CSV mensual con el conteo de aperturas, devoluciones y derivaciones, sin identificadores de socios. & Conciliar los tres totales del CSV con un mes de eventos de prueba.\\\addlinespace[2pt]
+\bottomrule\end{tabularx}\end{table}
