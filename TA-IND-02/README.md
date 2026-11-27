@@ -4,7 +4,7 @@
 
 **Estudiante** — Chavarría Cuenca Tahiny Mel  
 **Asignatura** — Ingeniería de Requerimientos (ISR-401)  
-**Caso** — Recepción documental de solicitudes de microcrédito, dominio 18.
+**Caso** — Cooperativa de ahorro y crédito, dominio 18.
 
 ## 1. Preparar el entorno
 
