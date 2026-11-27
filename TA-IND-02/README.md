@@ -1,6 +1,6 @@
 # TA-IND-02 · Priorización de requisitos
 
-# TA-IND-02 · Compilación y verificación del informe
+# Compilación y verificación del informe
 
 **Estudiante** — Chavarría Cuenca Tahiny Mel  
 **Asignatura** — Ingeniería de Requerimientos (ISR-401)  
