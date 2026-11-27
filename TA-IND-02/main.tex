@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=22mm]{geometry}
+\usepackage{booktabs,tabularx,float,amsmath}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+Universidad Técnica Estatal de Quevedo\\
+Facultad de Ciencias de la Computación · Carrera de Software\\
+Ingeniería de Requerimientos (ISR-401) · Cuarto nivel · Paralelo B\\[8mm]
+{\LARGE Priorización de requisitos para la recepción documental de solicitudes de microcrédito\par}
+\vspace{4mm}
+{\large Chavarría Cuenca Tahiny Mel\par}
+Gleiston Cicerón Guerrero Ulloa, PhD\\
+Dominio 18 · Cooperativa de ahorro y crédito\\
+
+\end{center}
+
+\section{Dominio y alcance}
+El sorteo del paralelo B asigna el dominio 18 bajo el código TA-TAR-02 \cite{sorteo}. La guía facilitada identifica la actividad como TA-IND-02 del paralelo A \cite{guia}. Se toma de la primera fuente la asignación y de la segunda los criterios de evaluación. La correspondencia administrativa queda pendiente de confirmación.
+
+La unidad de trabajo es el expediente documental de una solicitud. El trámite comienza cuando ventanilla abre un borrador para un socio identificado. Se selecciona la lista documental según la actividad productiva, se adjuntan respaldos y se envía el expediente a revisión. Si un respaldo es ilegible o incorrecto, revisión devuelve el folio con una observación. Ventanilla puede corregir el expediente y reenviarlo. Una revisión satisfactoria permite derivarlo al rol evaluador con constancia de entrega.
+
+\textbf{Actores.} El socio proporciona respaldos y recibe información por ventanilla. Ventanilla registra y subsana expedientes. Revisión comprueba integridad documental y deriva. El evaluador recibe el expediente. Supervisión puede requerir estadísticas agregadas de recepción.
+
+
+
+\textbf{Reglas propuestas.} Los estados son Borrador, En revisión, En subsanación y Derivado. Solo ventanilla modifica respaldos en Borrador y En subsanación. El revisor puede devolver o derivar un expediente En revisión. Derivado cierra el flujo. Ventanilla y revisión acceden a sus folios asignados. El evaluador asignado accede tras la derivación y supervisión consulta conteos agregados. Estas reglas deben contrastarse con la cooperativa participante.
+
+\newpage
+\section{Catálogo de requisitos}
+La especificación distingue comportamiento y calidad, asigna identificadores estables y propone verificaciones observables conforme al enfoque de ISO/IEC/IEEE 29148 \cite{iso29148}. Se vinculan los requisitos con el contexto y los actores siguiendo el enfoque de Pohl \cite{pohl}. La tabla~\ref{func} recoge las 12 funciones del trámite.
+\input{funcionales.tex}
+
+\newpage
+\subsection{Requisitos de calidad}
+La tabla~\ref{cal} establece ocho condiciones cuantificadas para el piloto. ISO/IEC 25010 aporta un modelo de referencia para organizar atributos como eficiencia, seguridad, fiabilidad y capacidad de interacción \cite{iso25010}. Las pruebas se proponen para una fase posterior a la priorización. Los umbrales son hipótesis que deben validarse con la cooperativa.
+\input{calidad.tex}
+
+\textbf{Dependencias.} RF03 utiliza la lista RF02 y el expediente RF01. RF04 requiere los respaldos de RF03 y RF05 recibe los expedientes admitidos por RF04. RF06 retorna a RF03 para reemplazar respaldos antes de otro envío. RF07 se ejecuta al concluir la revisión. RC02 y RC03 atraviesan el flujo. RF10 requiere RF06, RF11 depende de RF05 y RF12 necesita eventos de apertura, devolución y derivación.
+
+\newpage
+\section{Priorización MoSCoW}
+MoSCoW clasifica por necesidad en una ventana de entrega. \emph{Must} (M) es indispensable para un trámite usable. \emph{Should} (S) señala una necesidad importante con contingencia viable. \emph{Could} (C) aporta valor adicional. \emph{Won't Have this time} (W) se difiere \cite{dsdm}.
+La tabla~\ref{mos} estima jornadas-persona de diseño, implementación y verificación, con un entorno y autenticación de base disponibles. Para la ventana se excluye W, siguiendo la convención de DSDM.
+\input{moscow.tex}
+El catálogo suma 93 jornadas (45 M, 26 S, 16 C y 6 W). Must representa 45 de 93 jornadas (48,39\,\%) en el catálogo y 45 de 87 (51,72\,\%) en la ventana. Ambas proporciones cumplen el límite de 60\,\%. Se debe recalcular al ajustar las estimaciones.
+
+\newpage
+\section{Cuestionario y clasificación Kano}
+Kano estima la reacción ante la presencia y ausencia de una característica \cite{kano}. La tabla~\ref{kan} se aplica individualmente a un mínimo de cinco personas con experiencia en el trámite, por ejemplo socios solicitantes y personal de ventanilla o revisión documental. Para esta aplicación se modelaron cinco perfiles de respuesta P01--P05, con ocho pares por perfil. Los patrones ilustran consenso, desacuerdo y empate entre categorías. Se construyeron con la escala de la tabla. los perfiles y sus respuestas son ficticios.
+
+\textbf{Escala de ambas preguntas.} 1 = Me gusta, 2 = Lo espero, 3 = Me resulta indiferente, 4 = Lo tolero, 5 = Me desagrada. Se registra una opción por pregunta.
+\input{preguntas.tex}
+La respuesta funcional selecciona la fila de la tabla~\ref{matriz} y la disfuncional selecciona la columna. A indica atractiva, O unidimensional, M básica, I indiferente, R inversa y Q cuestionable. Se muestran las seis frecuencias y todos los empates en la moda. Respuestas R o Q ameritan revisar la comprensión y el contexto.
+\begin{table}[H]\small\centering
+\caption{Matriz de evaluación de los pares Kano}\label{matriz}
+\begin{tabularx}{\textwidth}{@{}Xccccc@{}}\toprule
+Funcional / disfuncional & 1 & 2 & 3 & 4 & 5\\\midrule
+1 & Q & A & A & A & O\\
+2 & R & I & I & I & M\\
+3 & R & I & I & I & M\\
+4 & R & I & I & I & M\\
+5 & R & R & R & R & Q\\\bottomrule
+\end{tabularx}\end{table}
+
+
+\newpage
+\section{Votación ponderada y comparación}
+Se solicita a por lo menos tres personas vinculadas al trámite repartir 100 puntos enteros entre los veinte requisitos. Se permite asignar cero. Cada persona recibe el mismo catálogo y responde cuánto valor tiene cada requisito para una primera versión del trámite. En el ejercicio se construyeron tres papeletas ficticias independientes. P06 asigna más puntos al control de envío y a la comunicación con ventanilla, P07 a la carga, la revisión y los permisos, y P08 al comprobante y al control de envío. Cada papeleta suma 100 puntos. Los totales por requisito suman 300 y se ordenan de mayor a menor conservando los empates.
+
+\subsection{Cálculo de Spearman}
+Las clases MoSCoW se ordenan M, S, C y W. Cada requisito recibe el rango promedio de las posiciones que ocupa su clase. En votación se aplica el mismo tratamiento a los puntajes empatados. Se obtiene la correlación de Pearson entre ambos conjuntos de rangos medios.
+\[
+\rho_s=\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})}
+{\sqrt{\sum_i(x_i-\bar{x})^2\sum_i(y_i-\bar{y})^2}}.
+\]
+Si un eje es constante, el coeficiente queda indefinido. Una diferencia positiva entre rango MoSCoW y rango de votación indica una posición más alta en la votación.
+
+\input{datos/resultados.tex}
+
+\subsection{Coincidencias y discrepancias de la simulación}
+RF04 coincide en las tres técnicas. Es Must, obtiene 5 de 5 respuestas Kano básicas y consigue el primer lugar en la votación con 28 puntos. RF02 y RF06 también resultan básicas (3 de 5 cada una), aunque se ubican en los rangos 8 y 6 de la votación. La concordancia positiva de rangos ($\rho_s=0{,}6441$, $n=20$) describe este ejercicio con empates. La unidad de esa correlación es el requisito.
+
+RC01 es Should, pero obtiene el cuarto lugar (22 puntos) y cuatro respuestas de tipo desempeño. RF08 y RF09 alcanzan 21 puntos cada una y comparten rango con RF06. Kano discrimina el empate en votos: RF09 predomina como desempeño y RF08 empata entre atractiva y desempeño. RF10 resulta atractiva (4 de 5), con 13 puntos y rango 11,5. RF11 resulta indiferente (4 de 5) y queda en rango 19. Estas diferencias ilustran cómo el valor percibido puede elevar funciones de seguimiento sin convertirlas en condiciones para completar el trámite.
+
+\newpage
+\section{Decisión de primera versión para el escenario simulado}
+Se supone una capacidad de 65 jornadas para el ejercicio. Se protegen los Must por necesidad operativa y se contrasta el valor opcional con Kano y votación. La tabla~\ref{v1} incluye 45 jornadas Must y 17 Should, para un total de 62 y una reserva de 3. Se respetan las dependencias y los controles transversales se aplican desde el primer incremento.
+\begin{table}[H]\small\centering
+\caption{Orden de implementación propuesto}\label{v1}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}\toprule
+Orden & Requisitos & Motivo\\\midrule
+1 & RF01, RF02, RF03, RC02, RC03 & Apertura y armado con permisos y trazabilidad.\\
+2 & RF04, RF05, RF06, RF07 & Envío, revisión, subsanación y entrega.\\
+3 & RF09, RF08, RC01, RC05 & Seguimiento, constancia, tiempo de consulta y recuperación.\\\bottomrule
+\end{tabularx}\end{table}
+La tabla~\ref{apl} recoge la alternativa operativa o el motivo de aplazar cada requisito restante.
+\begin{table}[H]\small\centering
+\caption{Requisitos diferidos para la primera versión}\label{apl}
+\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+ID & Motivo del aplazamiento\\\midrule
+RF10 & Ventanilla puede consultar las devoluciones por folio mediante RF09.\\
+RF11 & El orden cronológico de RF05 cubre el volumen previsto para el piloto.\\
+RF12 & Supervisión puede consolidar los conteos del piloto a partir de los eventos.\\
+RC04 & Se plantea recepción temporal de contingencia y regularización al recuperar el servicio.\\
+RC06 & Se prevé acompañamiento inicial y medición de tiempos de registro.\\
+RC07 & Se aplaza el control por huella. Se prevé abrir los respaldos durante la revisión y verificar la restauración.\\
+RC08 & Se difiere la comprobación de cobertura por teclado. Si una persona necesita esa modalidad, se valida antes de habilitarle el flujo.\\\bottomrule
+\end{tabularx}\end{table}
+RC03 sigue siendo Must pese a su rango 13,5 y sus 12 puntos. El registro de auditoría permite reconstruir las devoluciones y derivaciones del expediente.
+
+Los 22 puntos de RC01 y la reacción de desempeño respaldan cubrir el tiempo de consulta. RF08 y RF09 comparten 21 puntos y atienden la constancia y el seguimiento por folio. Se incluye RC05, con 10 puntos, para poder recuperar expedientes sin rearmarlos desde cero. RF10 supera a RC05 por 3 puntos y es atractiva, pero RF09 cubre la detección manual de devoluciones y RF10 requiere 4 jornadas frente a una reserva de 3. Con datos reales, la prioridad y los rangos se deberían volver a contrastar.
+
+\newpage
+\section{Evidencias y declaración de uso de IA}
+Los códigos P01--P05 identifican perfiles ficticios de Kano y P06--P08 identifican papeletas ficticias de votación. El manifiesto contiene huellas de los CSV de simulación. El escenario no involucró participantes, consentimientos ni documentos personales. La versión escrita de la rúbrica indica evidencia de campo. La admisión de simulaciones depende de la indicación adicional del docente.
+
+Se utilizó OpenAI Codex, basado en GPT-6 (subversión no identificada en la interfaz), para estructurar el borrador, generar los datos sintéticos, producir los cálculos y revisar el PDF. Se verificaron los conteos, la suma de cada papeleta, el tratamiento de empates, la compilación y los metadatos de las referencias. La estudiante debe revisar y explicar las decisiones del ejercicio antes de presentarlo.
+
+\input{referencias.tex}
+\end{document}
+
