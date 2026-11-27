@@ -1,0 +1,13 @@
+\begin{table}[H]\small\centering
+\caption{Requisitos de calidad y verificación propuesta}\label{cal}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}\toprule
+ID & Requisito & Verificación\\\midrule
+RC01 & Con 10 000 expedientes y 20 sesiones concurrentes, el percentil 95 de la consulta por folio deberá ser como máximo de 2 s. & Medir 200 consultas sobre un conjunto sintético con la carga especificada.\\\addlinespace[2pt]
+RC02 & El sistema deberá denegar el 100 \% de los intentos de lectura de anexos que queden fuera de la matriz rol--expediente. & Ejecutar la matriz de permisos con folios propios y ajenos en cada rol.\\\addlinespace[2pt]
+RC03 & El 100 \% de los cambios de estado deberá registrar folio, usuario, instante y estado anterior y nuevo. & Ejecutar todas las transiciones autorizadas y conciliar los eventos de auditoría.\\\addlinespace[2pt]
+RC04 & La aplicación deberá estar disponible al menos el 99 \% del horario piloto de lunes a viernes, de 08:00 a 17:00, por mes, según sondeos cada minuto. & Dividir sondeos exitosos entre sondeos programados en la ventana mensual.\\\addlinespace[2pt]
+RC05 & Tras una pérdida del entorno de prueba, el sistema deberá recuperar el servicio en un máximo de 4 h con pérdida de datos de como máximo 24 h. & Restaurar un respaldo y medir el tiempo y la antigüedad del último registro recuperado.\\\addlinespace[2pt]
+RC06 & Al menos 4 de 5 personas de ventanilla deberán registrar y enviar un expediente de prueba en hasta 6 min sin ayuda, con respaldos listos. & Cronometrar cinco ejecuciones individuales con el mismo caso y sin intervención.\\\addlinespace[2pt]
+RC07 & El 100 \% de los anexos recuperados deberá conservar la misma huella SHA-256 registrada al momento de su carga. & Comparar huellas antes y después de cargar y descargar un conjunto de archivos de prueba.\\\addlinespace[2pt]
+RC08 & El 100 \% de los pasos del registro y envío de un expediente deberá poder ejecutarse con teclado, con foco visible en cada paso. & Completar el flujo sin ratón y verificar el foco en todos los controles recorridos.\\\addlinespace[2pt]
+\bottomrule\end{tabularx}\end{table}
