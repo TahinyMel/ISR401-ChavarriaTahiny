@@ -1,0 +1,107 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\fboxsep}{7pt}
+\definecolor{azul}{HTML}{205A83}
+\definecolor{fondo}{HTML}{EAF1F6}
+\definecolor{linea}{HTML}{879AAA}
+\arrayrulecolor{linea}
+\renewcommand{\arraystretch}{1.36}
+\pagestyle{empty}
+
+\newcommand{\inicio}[4]{%
+  {\small UTEQ \textperiodcentered{} Facultad de Ciencias de la Computación \textperiodcentered{} Carrera de Software}\par
+  \vspace{3pt}
+  \colorbox{azul}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}\large\bfseries Informe de Evaluación de Pares --- Exposición ISR-401}}\par
+  \textbf{Evaluador:} CHAVARRIA CUENCA TAHINY MEL \hfill
+  \textbf{Equipo del evaluador:} CMR\par
+  \textbf{Equipo evaluado:} #1\par
+  \textbf{Actividad:} CMR \hfill \textbf{Fecha:} #2\par
+  \textbf{Tema de la exposición:} #3\par
+  {\small\textit{Evidencia documental: #4.}}\par
+  \vspace{4pt}
+}
+
+\newcommand{\indicadores}[6]{%
+\begin{tabularx}{\linewidth}{|c|>{\raggedright\arraybackslash}p{28mm}|c|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{fondo}\textbf{D} & \textbf{Criterio} & \textbf{Nivel} & \textbf{Evidencia concreta observada}\\\hline
+D1 & Cumplimiento de la guía & #1\\\hline
+D2 & Fundamentación conceptual & #2\\\hline
+D3 & Desarrollo técnico & #3\\\hline
+D4 & Análisis y recomendación & #4\\\hline
+D5 & Comunicación oral y visual & #5\\\hline
+D6 & Fuentes y créditos & #6\\\hline
+\end{tabularx}\par
+}
+
+\newcommand{\cierre}[5]{%
+  \textbf{Nota sugerida calculada:} \textbf{#3/10}\par
+  \(\displaystyle\frac{#1}{4}\times\frac{10}{100}
+    =\frac{#2}{40}\)\par
+  \vspace{4pt}
+  {\color{azul}\textbf{Retroalimentación al equipo expositor}}\par
+  \textbf{Punto fuerte:} #4\par
+  \textbf{Aspecto a mejorar:} #5\par
+}
+
+\begin{document}
+
+\inicio{Grupo 4 --- GNV (José Ignacio Gilces Carranza y Jonathan Javier Rivera Suárez)}
+{2/12/2026}
+{Técnicas de Elicitación y Herramientas Automatizadas de Apoyo a la IR (Aplicación al Proyecto Fin de Curso: Sistema PVIA)}
+{Informe de coevaluación del Grupo 4, pp. 2--6}
+\indicadores
+{4 & Las diapositivas 1 a 11 cubrieron la entrevista semiestructurada, la observación directa, ReqView y Gemini. El informe registra una tabla comparativa, una recomendación para PVIA y una demostración con un acta anonimizada.}
+{4 & Las diapositivas 2 a 4 y 8 documentan la distinción entre conocimiento explícito y tácito, la delimitación del sistema y el uso de StRS y SRS. El RNF-01 fijó un tiempo de respuesta de hasta 2,0 s en el percentil 95.}
+{4 & La diapositiva 6 contrastó ReqView y Gemini con cinco criterios, entre ellos trazabilidad, intercambio mediante ReqIF y privacidad. La diapositiva 8 documentó la revisión de una propuesta de Gemini frente a la regla RE-02.}
+{4 & La diapositiva 9 justificó combinar entrevista y observación para aclarar el vocabulario del mostrador, y usar ReqView para seguir dependencias con el sistema contable EXT-02. El equipo propuso anonimizar las actas y cotejar las salidas de Gemini con la fuente.}
+{4 & La exposición duró entre 15 y 20 minutos. Las diapositivas se leían bien y el equipo respondió las preguntas del público. El informe describe una presentación fluida, sin lectura literal y con participación de ambos integrantes.}
+{4 & Según el informe, las capturas de las diapositivas 4, 5 y 8 estaban acreditadas con herramienta y fecha. La diapositiva 10 declaró el uso de IA y la 11 incluyó ocho referencias, entre ellas ISO/IEC/IEEE 29148 e IREB.}
+\cierre{10(4)+20(4)+15(4)+20(4)+25(4)+10(4)}{400}{10{,}00}
+{El umbral del RNF-01 convierte el rendimiento del sistema en una condición que se puede medir.}
+{Añadan un caso de prueba enlazado al RNF-01 que indique la carga de trabajo, cuántas respuestas se medirán y el resultado del percentil 95 frente al límite de 2,0 s.}
+
+\newpage
+\inicio{Danela Arteaga, Luis Paca y Roselyn Sánchez}
+{2/12/2026}
+{Técnicas de elicitación y herramientas automatizadas de apoyo a la IR (Visual Paradigm + Figma Make)}
+{Informe de la exposición y la demostración, pp. 1--2}
+\indicadores
+{4 & El informe describe dos técnicas (entrevista y prototipado), dos herramientas, una tabla de comparación y una recomendación para el Sistema de Gestión de Restaurante con IA. La demostración enlazó entrevista, requisitos, modelo y prototipo.}
+{4 & El equipo distinguió el conocimiento explícito del tácito al derivar el RF-04 de las repreguntas de las líneas 10 a 14. Delimitó el alcance al aplazar el reporte de ventas y vinculó requisitos con casos de uso en una matriz de trazabilidad.}
+{3 & El equipo comparó las herramientas en siete criterios, entre ellos costo, trazabilidad y riesgo. El informe muestra la matriz de requisitos a casos de uso y dos versiones del prototipo, pero no identifica las fuentes que acompañaron los datos de costo y licencias en las diapositivas.}
+{4 & Para el restaurante, la entrevista con el administrador permitió identificar problemas en el paso de pedidos a cocina y el prototipo reveló el RF-05 sobre alergias. El equipo propuso usar Visual Paradigm para mantener la trazabilidad y cotejar las propuestas de Figma Make con usuarios reales.}
+{4 & La exposición duró entre 15 y 20 minutos. Las diapositivas se leían bien y el equipo respondió las preguntas del público. Danela explicó la obtención de requisitos, Roselyn presentó el modelo y Luis mostró cómo se corrigió el prototipo.}
+{1 & El informe indica el origen de los RF-01 a RF-05 mediante líneas de la entrevista o la validación del prototipo. No documenta créditos visibles en las láminas ni referencias que respalden los datos de planes y licencias.}
+\cierre{10(4)+20(4)+15(3)+20(4)+25(4)+10(1)}{355}{8{,}88}
+{El RF-05 sobre alergias muestra cómo la validación con el prototipo amplió lo recogido en la entrevista.}
+{Añadan a la matriz un caso de validación para RF-05 que compruebe que, al registrar una alergia, se excluyen de las recomendaciones los platos con ese ingrediente.}
+
+\newpage
+\inicio{CNRV (Winston Cedeño, Anthony Naranjo, Freddy Rochina y Jostin Vélez)}
+{2/12/2026}
+{Herramientas automatizadas de apoyo a la Ingeniería de Requisitos (Jira + ChatGPT)}
+{Informe de la exposición y la demostración de CNRV, pp. 1--3}
+\indicadores
+{3 & Se documentan las dos herramientas, una comparación, una recomendación y una demostración en vivo sobre NEXORA. La entrevista se aplicó al caso y el informe no desarrolla una segunda técnica de elicitación.}
+{4 & El equipo distinguió la elicitación asistida con ChatGPT de la gestión en Jira. Aplicó trazabilidad al vincular RC-11 con Nexora-01, P18, y verificabilidad al mantener RC-10 en revisión hasta validar su tiempo máximo.}
+{3 & La comparación usó seis criterios, incluidos costo, madurez y tratamiento de datos. La misma instrucción generó 10 candidatos el 30/11 y 17 en vivo. El informe no identifica la referencia bibliográfica del estudio citado sobre los riesgos de la IA.}
+{4 & Para un proyecto de dos personas con diez requisitos, el equipo recomendó una hoja de cálculo por el esfuerzo de gestionar Jira y reservó el tablero para cuando aumente el volumen. Propuso ChatGPT para ordenar notas, con verificación humana porque tres de diez candidatos citaban preguntas que no los respaldaban.}
+{4 & La exposición duró entre 15 y 20 minutos. Las diapositivas se leían bien y el equipo respondió las preguntas del público. Los cuatro integrantes se repartieron la generación, verificación, registro y trazabilidad de los requisitos.}
+{2 & El informe identifica Nexora-01, con fecha y preguntas, y señala el repositorio del equipo. Las cifras del análisis de 238 estudios (66,8\,\%, 63,4\,\% y 57,1\,\%) aparecen sin una referencia bibliográfica identificable en el informe, que tampoco permite comprobar los créditos de las capturas.}
+\cierre{10(3)+20(4)+15(3)+20(4)+25(4)+10(2)}{355}{8{,}88}
+{El cotejo con P18 antes de registrar RC-11 en Jira dejó un rastro verificable desde la respuesta de la entrevista hasta el requisito.}
+{Incluyan una columna con el ID del candidato generado y el ID del requisito registrado para que el paso de RC-13 a RC-11 se pueda seguir sin confusión.}
+
+\end{document}
+
+
