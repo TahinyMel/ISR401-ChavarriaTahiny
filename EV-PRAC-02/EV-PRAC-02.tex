@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[scaled=.95]{helvet}
+\usepackage[a4paper,margin=20mm,top=26mm,bottom=22mm]{geometry}
+\usepackage{graphicx,tabularx,fancyhdr,lastpage,amsmath}
+\usepackage[table]{xcolor}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{verde}{HTML}{107537}
+\definecolor{gris}{HTML}{EEEEEE}
+\newcommand{\thd}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\tarea}[1]{\section*{\color{verde}#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UTEQ \textperiodcentered{} Ingeniería de Requerimientos (ISR-401)}
+\fancyhead[R]{\small EV-PRAC-02 \textperiodcentered{} Parte P \textperiodcentered{} Paralelo B}
+\fancyfoot[L]{\small Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\small Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\footrulewidth}{.4pt}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\raggedbottom
+\begin{document}
+\begin{center}
+\includegraphics[width=\linewidth]{membrete.png}\par
+Facultad de Ciencias de la Computación \textperiodcentered{} Carrera de Software\par
+{\Large\bfseries\color{verde}EV-PRAC-02 \textemdash{} SUM}\par
+Evaluación parcial de las unidades I y II \textperiodcentered{} Parte P: prueba práctica escrita \textperiodcentered{} Paralelo B
+\end{center}
+\textcolor[HTML]{AE8315}{\rule{\linewidth}{.6pt}}\par
+\begin{tabularx}{\linewidth}{|p{42mm}|X|}
+\hline\rowcolor{verde}\thd{Campo} & \thd{Detalle}\\\hline
+Nombre & Chavarria Cuenca Tahiny Mel\\\hline
+Fecha & 9/12/2026\\\hline
+\end{tabularx}
+
+\tarea{Tareas}
+\textbf{T1. Clasificación.}\par\smallskip
+{\small\rowcolors{2}{white}{gris}
+\begin{tabularx}{\linewidth}{|p{12mm}|p{46mm}|>{\raggedright\arraybackslash}X|}
+\hline\rowcolor{verde}\thd{ID} & \thd{Clasificación} & \thd{Justificación}\\\hline
+R-01 & Funcional & Es la función central: registrar entregas leyendo receta y cédula.\\\hline
+R-02 & Requisito de dominio & Viene de la normativa sanitaria sobre psicotrópicos, no de una preferencia de usuarios.\\\hline
+R-03 & NF: Eficiencia de desempeño. & 60s al 95\% con 3 puestos simultáneos.\\\hline
+R-04 & Restriccion & Debe usar el servicio web que el sistema \textquotedblleft{}zonal\textquotedblright{} ya ofrece. Se impone la fuente y el medio.\\\hline
+R-05 & Capacidad de interacción & Primera entrega en menos de 3min, sin capacitación y solo con ayuda en pantalla.\\\hline
+R-06 & NF: Seguridad (Confidencialidad) & Cifrado y acceso de personal autorizado. La LOPDP es la fuente\\\hline
+R-07 & NF: Fiabilidad & Sigue operando en cortes de hasta 8H y luego sincroniza.\\\hline
+R-08 & Restricción (tecnológica) & El framework y el servidor los impone TI zonal.\\\hline
+R-09 & Restricción (de proyecto) & Plazo (31-mar-2027) y tope de 12000 USD\\\hline
+R-10 & No requisito & Describe la situación actual (cuaderno, cuadre los viernes), no algo que el sistema deba cumplir.\\\hline
+R-11 & Funcional & Reporte mensual de consumo por medicamento\\\hline
+R-12 & Funcional & Alerta cuando la existencia baja del mínimo definido.\\\hline
+R-13 & Funcional & Consulta la disponibilidad.\\\hline
+\end{tabularx}\par}
+\medskip
+No hay requisito de proceso.
+
+\newpage
+\tarea{T2. MoSCoW}
+No se priorizan R-04, R-08 y R-09 ya que son restricciones, es decir que delimitan la solución y no son funcionalidades. R-10 no es requisito.
+
+\medskip\par\textbf{Must}\par
+{\small\rowcolors{2}{white}{gris}
+\begin{tabularx}{\linewidth}{|p{15mm}|>{\raggedright\arraybackslash}X|}
+\hline\rowcolor{verde}\thd{ID} & \thd{Justificación}\\\hline
+R-01 & Es el núcleo del sistema. R-11, R-12 y R-03 dependen de sus datos.\\\hline
+R-02 & Normativa sanitaria\\\hline
+R-06 & LOPDP. Maneja diagnósticos y medicación\\\hline
+R-07 & Luz e internet fallan casi todas las semanas. Sin R-07, R-01 deja de funcionar justo cuando se corta la conexión\\\hline
+R-11 & Sin el reporte no puede pedir la reposición a tiempo. Es el propósito de \textquotedblleft{}apoyar la reposición\textquotedblright{}.\\\hline
+\end{tabularx}\par}
+\medskip\par\textbf{Should}\par
+{\small\rowcolors{2}{white}{gris}
+\begin{tabularx}{\linewidth}{|p{15mm}|>{\raggedright\arraybackslash}X|}
+\hline\rowcolor{verde}\thd{ID} & \thd{Justificación}\\\hline
+R-03 & Importante para los lunes de feria (120 pacientes). Pero con 3 puestos, \(120\times 1\text{min}/3 = 40\text{min}\) de trabajo repartido, así que el sistema sirve aunque se demore un poco.\\\hline
+R-12 & Puntaje alto, pero no hay norma y R-11 más el cuaderno cubren la necesidad en V1.\\\hline
+\end{tabularx}\par}
+\medskip\par\textbf{Could}\par
+{\small\rowcolors{2}{white}{gris}
+\begin{tabularx}{\linewidth}{|p{15mm}|>{\raggedright\arraybackslash}X|}
+\hline\rowcolor{verde}\thd{ID} & \thd{Justificación}\\\hline
+R-05 & El personal es poco y se puede capacitar.\\\hline
+\end{tabularx}\par}
+\medskip\par\textbf{Won't}\par
+{\small\rowcolors{2}{white}{gris}
+\begin{tabularx}{\linewidth}{|p{15mm}|>{\raggedright\arraybackslash}X|}
+\hline\rowcolor{verde}\thd{ID} & \thd{Justificación}\\\hline
+R-13 & Nativa para 2 plataformas no cabe en el plazo ni en 12000 USD (R-09) y TI solo mantiene web (R-08).\\\hline
+\end{tabularx}\par}
+
+\medskip
+Capacidad de Must: 60\% de 9 = 5,4, así que máximo 5 Must. Con 5 Must queda 55,6\%
+
+\newpage
+\tarea{T3. Votación ponderada}
+\[
+P = 0{,}4\cdot M + 0{,}3\cdot A + 0{,}2\cdot C + 0{,}1\cdot T
+\]
+\begin{itemize}
+\item R-01: \(0{,}4(5)+0{,}3(5)+0{,}2(4)+0{,}1(4)=2{,}0+1{,}5+0{,}8+0{,}4=4{,}7\)
+\item R-02: \(0{,}4(4)+0{,}3(2)+0{,}2(5)+0{,}1(3)=1{,}6+0{,}6+1{,}0+0{,}3=3{,}5\)
+\item R-03: \(0{,}4(3)+0{,}3(5)+0{,}2(2)+0{,}1(3)=1{,}2+1{,}5+0{,}4+0{,}3=3{,}4\)
+\item R-05: \(0{,}4(2)+0{,}3(5)+0{,}2(2)+0{,}1(3)=0{,}8+1{,}5+0{,}4+0{,}3=3{,}0\)
+\item R-06: \(0{,}4(3)+0{,}3(2)+0{,}2(5)+0{,}1(4)=1{,}2+0{,}6+1{,}0+0{,}4=3{,}2\)
+\item R-07: \(0{,}4(4)+0{,}3(5)+0{,}2(3)+0{,}1(2)=1{,}6+1{,}5+0{,}6+0{,}2=3{,}9\)
+\item R-11: \(0{,}4(5)+0{,}3(2)+0{,}2(4)+0{,}1(2)=2{,}0+0{,}6+0{,}8+0{,}2=3{,}6\)
+\item R-12: \(0{,}4(4)+0{,}3(4)+0{,}2(3)+0{,}1(3)=1{,}6+1{,}2+0{,}6+0{,}3=3{,}7\)
+\item R-13: \(0{,}4(5)+0{,}3(1)+0{,}2(1)+0{,}1(1)=2{,}0+0{,}3+0{,}2+0{,}1=2{,}6\)
+\end{itemize}
+
+\textbf{Orden:}\par
+R-01 (4,7) \(>\) R-07 (3,9) \(>\) R-12 (3,7) \(>\) R-11 (3,6) \(>\) R-02 (3,5) \(>\)
+R-03 (3,4) \(>\) R-06 (3,2) \(>\) R-05 (3,0) \(>\) R-13 (2,6)
+
+\textbf{Diferencias con MoSCoW}
+\begin{enumerate}
+\item R-06 es Must pero queda 7\textsuperscript{mo} (3,2). M y A le dan 3 y 2, porque votan por valor percibido. La ley no se vota, así que MoSCoW lo protege.
+\item R-12 queda tercero (3,7), por encima de R-11 y R-02 (Must), pero es Should. Gusta a todos, pero no es obligatoria ni imprescindible en V1. El voto mide valor y no mide dependencia ni necesidad legal.
+\item R-13 tiene 5 de M (peso 0,4) pero el puntaje la deja última, y MoSCoW la pone en Won't. El motivo del Won't es la factibilidad (R-08, R-09), algo que el voto no mide.
+\end{enumerate}
+
+\newpage
+\tarea{T4. Conflictos y negociación}
+\subsection*{Conflicto 1: R-13 vs R-08 y R-09 (M vs T)}
+\textbf{Posiciones:} M quiere la app nativa ya, porque los pacientes viajan 2 horas y vuelven sin medicamento. T Solo mantiene web y dice que 2 plataformas no caben en plazo ni presupuesto.
+
+\textbf{Tipo:} de intereses, con componente estructural (recursos limitados).
+
+\textbf{Resolución (win-win):} Una página web responsive de solo lectura que muestre la disponibilidad, alojada en el servidor zonal.
+
+- M cede a la app nativa y gana que los pacientes puedan consultar antes de viajar.
+
+- T cede una página adicional y gana que todo siga siendo web, mantenible y dentro del presupuesto.
+
+\textbf{Efecto en MoSCoW:} R-13 nativa queda en Won't. Aparece R-13\textquoteright{} (Consulta web de disponibilidad) como Could en V1 (Should en V2). Las existencias dependen de R-07, así que pueden estar desactualizadas tras un corte, y la página debe mostrar la hora de la última sincronización.
+
+\subsection*{Conflicto 2: R-02 y R-06 vs R-03 (C vs. A)}
+\textbf{Posiciones:} A dice que revisar la receta especial y la cédula en cada entrega retrasa. C dice que R-02 y R-06 son normativa y no se negocian.
+
+\textbf{Tipo:} de intereses (velocidad vs. cumplimiento). Se discute el medio, no el fin.
+
+\textbf{Resolución (win-win).} R-02 se mantiene íntegra.
+
+- La revisión pasa de manual a automática. en el mismo paso del escaneo (R-01) el sistema detecta si el medicamento es psicotrópico y valida receta especial vigente y cédula.
+
+- A cede la revisión manual y gana rapidez para llegar a los 60s.
+
+- C cede que la validación no sea visible paso a paso y gana control total, incluido el nombre de quien entregó.
+
+\textbf{Efecto en MoSCoW:} R-02 sigue Must, R-03 sigue Should.
+
+\subsection*{Conflicto 3: R-07 (A) vs R-08 y R-09 (T)}
+\textbf{Posiciones:} A necesita operar sin internet. T dice que R-07 es lo de mayor riesgo técnico.
+
+\textbf{Tipo:} estructural (recursos y plazo limitados)
+
+\textbf{Resolución:} El modo sin conexión cubre solo el registro de entregas (R-01). Guarda registros que solo se añaden, lo que evita conflictos al sincronizar, y los almacena cifrados (R-06). Reportes y consultas requieren conexión. Para que R-01 funcione sin conexión hay que guardar en el equipo los datos de pacientes (R-04)
+
+\textbf{Efecto en MoSCoW:} R-07 sigue Must, pero con alcance reducido.
+\end{document}
